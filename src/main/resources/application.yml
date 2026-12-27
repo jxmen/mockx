@@ -1,6 +1,9 @@
 spring:
   application:
     name: mockx
+  datasource:
+    hikari:
+      connection-init-sql: "SET SESSION innodb_lock_wait_timeout = 3" # 계좌 행 락 대기 최대 3초 (초 단위, 커넥션 생성 시 1회 실행)
   jpa:
     open-in-view: false
     hibernate:
